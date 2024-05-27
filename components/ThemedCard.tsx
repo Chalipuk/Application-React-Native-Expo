@@ -1,77 +1,69 @@
 import React from "react";
-import { View, Text, StyleSheet, Dimensions } from "react-native";
+import styled from "styled-components/native";
 
+interface Card {
+  image?: string;
+  title?: string;
+  description?: string;
+}
 
+const CardContainer = styled.View`
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  elevation: 5;
+`;
 
-const ThemedCard = () => {
+const CardImage = styled.Image`
+  width: 100%;
+  height: 150px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+`;
+
+const CardContent = styled.View`
+  padding: 10px;
+`;
+
+const CardTitle = styled.Text`
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+`;
+
+const CardDescription = styled.Text`
+  font-size: 14px;
+  color: #666;
+`;
+
+const CardButton = styled.TouchableOpacity`
+  background-color: #007bff;
+  padding: 10px;
+  border-radius: 5px;
+  align-items: center;
+  margin-top: 10px;
+`;
+
+const ButtonText = styled.Text`
+  color: #fff;
+  font-size: 16px;
+`;
+
+const ThemedCard = ({ image, title, description }: Card) => {
   return (
-    <View style={styles.container}>
-      {/* Card */}
-      <View style={styles.card}>
-        {/* Header */}
-        <View style={styles.header}>
-          <Text style={styles.title}>Home</Text>
-          <Text style={styles.subtitle}>React Native Card</Text>
-        </View>
-
-        {/* Content */}
-        <View style={styles.content}>
-          <Text style={styles.text}>
-            A Computer Science portal for geeks. It contains well written, well
-            thought and well explained computer science and programming articles
-          </Text>
-        </View>
-      </View>
-    </View>
+    <CardContainer>
+      <CardImage source={{ uri: image }} />
+      <CardContent>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+        {/* <CardButton>
+          <ButtonText>Learn More</ButtonText>
+        </CardButton> */}
+      </CardContent>
+    </CardContainer>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    // alignItems: "center",
-    // backgroundColor: "#f5f5f5",
-  },
-  card: {
-    backgroundColor: "white",
-    borderRadius: 15,
-    padding: 16,
-    shadowColor: "black",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 14,
-    width: 350,
-    height: 350,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  header: {
-    marginBottom: 16,
-    alignItems: "center",
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "green",
-  },
-  subtitle: {
-    fontSize: 24,
-    color: "#333",
-    marginTop: 10,
-  },
-  content: {
-    alignItems: "center",
-  },
-  text: {
-    fontSize: 17,
-    color: "#444444",
-    textAlign: "center",
-  },
-});
 
 export default ThemedCard;
