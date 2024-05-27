@@ -1,4 +1,4 @@
-import { useNavigation, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   StyleSheet,
@@ -14,7 +14,6 @@ type Login = {
 };
 
 const LoginScreen = () => {
-  const navigation = useNavigation();
   const router = useRouter();
   const onPressLogin = () => {
     // Do something about login operation
