@@ -50,7 +50,8 @@ Join our community of developers creating universal apps.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 
 export file apk 
-npx prebuild
+npx expo prebuild
+npx expo run:android
 cd .\android\ 
 ./gradlew assembleDebug  
 ./gradlew assembleRelease
