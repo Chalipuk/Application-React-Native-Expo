@@ -5,9 +5,6 @@ import {
 } from 'react-native';
 import { useTheme, Theme } from '../../components/ThemeContext';
 
-// ============================================================
-// DATA
-// ============================================================
 const USER = {
   name:      'Chalida Pulkerd',
   handle:    '@chalida.p',
@@ -23,9 +20,6 @@ const HIGHLIGHTS  = ['🌿 Life', '🍜 Food', '📷 Film', '🎵 Music'];
 const TABS        = ['Posts', 'Reels', 'Tagged'];
 const POST_COLORS = ['#f9c6d0','#c6d9f9','#c6f9d4','#f9f0c6','#e8c6f9','#f9d9c6','#d0f9f6','#f9e4c6','#ddf9c6'];
 
-// ============================================================
-// MAIN SCREEN
-// ============================================================
 export default function ProfileScreen() {
   const { C } = useTheme(); // ✅ ดึง C จาก Context
   const s = makeStyles(C);
@@ -47,9 +41,6 @@ export default function ProfileScreen() {
   );
 }
 
-// ============================================================
-// COMPONENTS
-// ============================================================
 function Header({ s }: any) {
   return (
     <View style={s.header}>
@@ -178,9 +169,6 @@ function BottomNav({ s, C }: any) {
   );
 }
 
-// ============================================================
-// STYLES
-// ============================================================
 function makeStyles(C: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: C.bg },
