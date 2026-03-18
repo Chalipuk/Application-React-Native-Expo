@@ -1,28 +1,20 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { StyleSheet, Image, Platform, View, Text } from 'react-native';
-
-import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { StyleSheet, View, Text } from 'react-native';
+import { useTheme } from '@/components/ThemeContext';
 
 export default function NotificationScreen() {
+  const { C } = useTheme();
+
   return (
-  <View style={styles.container}>
-    <Text>NotificationScreen</Text>
-  </View>
+    <View style={[styles.container, { backgroundColor: C.bg }]}>
+      <Text style={{ color: C.text }}>NotificationScreen</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#c2dee7",
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  text:{
-
-  }
 });
